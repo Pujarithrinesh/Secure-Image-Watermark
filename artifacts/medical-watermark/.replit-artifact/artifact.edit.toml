@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Medical Image Watermarking System"
+version = "1.0.0"
+id = "artifacts/medical-watermark"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21956
+
+[services.development]
+run = "pnpm --filter @workspace/medical-watermark run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/medical-watermark", "run", "build" ]
+publicDir = "artifacts/medical-watermark/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21956"
+BASE_PATH = "/"
